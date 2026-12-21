@@ -7,7 +7,7 @@ name = "yoloqa"
 version = "0.1.0"
 description = "Quality checks and reports for YOLO-format object detection datasets"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Deiss GONNON" }]
 dependencies = ["pillow>=9", "matplotlib>=3.6"]
