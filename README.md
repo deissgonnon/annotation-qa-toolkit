@@ -48,6 +48,16 @@ my_dataset/
 
 `--classes` accepts a `classes.txt` (one name per line) or a YOLO `data.yaml` (install with `pip install -e ".[yaml]"`).
 
+## Visual review
+
+Add `--draw` to save one image per flagged sample, with problem boxes in red (and their line number in the label file), correct boxes in green, and the issues written underneath. A contact sheet, `review/review_grid.jpg`, shows them all at once, which helps when handing a batch back to annotators.
+
+```bash
+yoloqa demo_data --classes demo_data/classes.txt --out demo_report --draw
+```
+
+![Review grid](docs/sample_report/review/review_grid.jpg)
+
 ## Sample report
 
 The full output for the demo dataset is in [`docs/sample_report/report.md`](docs/sample_report/report.md).
@@ -66,7 +76,6 @@ The tests build the demo dataset and assert that every planted mistake is found 
 
 ## Ideas for next steps
 
-- Visual review: draw flagged boxes on the image for a quick human check
 - Export a CSV of issues for annotation teams working in spreadsheets
 - COCO JSON support
 

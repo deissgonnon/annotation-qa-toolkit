@@ -29,8 +29,9 @@ def main(out: str = "demo_data", n: int = 60, seed: int = 0) -> None:
             cls = rng.choices(range(len(CLASSES)), weights=[5, 8, 2, 1, 1])[0]
             w, h = rng.uniform(0.02, 0.25), rng.uniform(0.02, 0.25)
             x, y = rng.uniform(w / 2, 1 - w / 2), rng.uniform(h / 2, 1 - h / 2)
-            draw.rectangle([(x - w / 2) * 320, (y - h / 2) * 240, (x + w / 2) * 320, (y + h / 2) * 240],
-                           outline=(255, 200, 0))
+            color = tuple(rng.randint(120, 255) for _ in range(3))
+            shape = [(x - w / 2) * 320, (y - h / 2) * 240, (x + w / 2) * 320, (y + h / 2) * 240]
+            (draw.ellipse if cls == 0 else draw.rectangle)(shape, fill=color)  # a solid "object"
             lines.append(f"{cls} {x:.6f} {y:.6f} {w:.6f} {h:.6f}")
         im.save(root / "images" / f"{stem}.jpg", quality=85)
         (root / "labels" / f"{stem}.txt").write_text("\n".join(lines) + "\n")

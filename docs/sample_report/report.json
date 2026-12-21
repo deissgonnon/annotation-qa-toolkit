@@ -1,20 +1,20 @@
 {
   "stats": {
     "images": 60,
-    "boxes": 229,
+    "boxes": 254,
     "images_without_boxes": 3,
-    "mean_boxes_per_image": 3.82,
+    "mean_boxes_per_image": 4.23,
     "max_boxes_per_image": 8,
     "per_class": {
-      "car": 110,
-      "pedestrian": 72,
-      "van": 18,
-      "truck": 15,
-      "bicycle": 13,
+      "car": 135,
+      "pedestrian": 59,
+      "van": 34,
+      "truck": 14,
+      "bicycle": 11,
       "unknown_7": 1
     },
     "classes_never_used": [],
-    "small_box_share": 0.031
+    "small_box_share": 0.051
   },
   "issues": [
     {

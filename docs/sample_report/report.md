@@ -1,14 +1,14 @@
 # Dataset QA report
 
-**60 images, 229 boxes, 5 classes** - 7 errors, 4 warnings.
+**60 images, 254 boxes, 5 classes** - 7 errors, 4 warnings.
 
 ## Summary
 
 | Metric | Value |
 |---|---|
 | Images without boxes | 3 |
-| Mean / max boxes per image | 3.82 / 8 |
-| Share of small boxes (<32 px at 640 px) | 3.1% |
+| Mean / max boxes per image | 4.23 / 8 |
+| Share of small boxes (<32 px at 640 px) | 5.1% |
 | Classes never used | - |
 
 ## Issues by type
@@ -31,11 +31,11 @@
 
 | Class | Boxes |
 |---|---|
-| car | 110 |
-| pedestrian | 72 |
-| van | 18 |
-| truck | 15 |
-| bicycle | 13 |
+| car | 135 |
+| pedestrian | 59 |
+| van | 34 |
+| truck | 14 |
+| bicycle | 11 |
 | unknown_7 | 1 |
 
 ![class_distribution.png](class_distribution.png)

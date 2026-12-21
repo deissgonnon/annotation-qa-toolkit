@@ -78,3 +78,14 @@ def test_cli_passes_on_clean_dataset(tmp_path):
     (tmp_path / "classes.txt").write_text("thing\n")
     assert cli_main([str(tmp_path), "--classes", str(tmp_path / "classes.txt"),
                      "--out", str(tmp_path / "r"), "--no-charts"]) == 0
+
+
+def test_draw_writes_review_images(demo, tmp_path):
+    root, _, _ = demo
+    out = tmp_path / "r"
+    cli_main([str(root), "--classes", str(root / "classes.txt"), "--out", str(out), "--no-charts", "--draw"])
+    review = out / "review"
+    assert (review / "review_grid.jpg").exists()
+    assert (review / "img_004.jpg").exists()          # duplicate box is drawn
+    assert not (review / "img_011.jpg").exists()      # corrupt image cannot be drawn
+    assert not (review / "img_020.jpg").exists()      # clean images are not written

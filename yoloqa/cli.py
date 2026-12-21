@@ -10,6 +10,7 @@ from pathlib import Path
 from .checks import run_checks
 from .dataset import load_dataset, read_class_names
 from .report import write_report
+from .visualize import write_review_images
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -22,6 +23,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tiny-area", type=float, default=1e-4, help="warn below this normalized box area")
     p.add_argument("--iou", type=float, default=0.95, help="IoU above which same-class boxes are duplicates")
     p.add_argument("--no-charts", action="store_true", help="skip PNG charts")
+    p.add_argument("--draw", action="store_true", help="save review images with flagged boxes drawn in red")
+    p.add_argument("--draw-limit", type=int, default=100, help="max number of review images (default: 100)")
     p.add_argument("--fail-on-warning", action="store_true", help="exit 1 on warnings too (for CI)")
     args = p.parse_args(argv)
 
@@ -29,6 +32,10 @@ def main(argv: list[str] | None = None) -> int:
     ds = load_dataset(args.dataset / args.images, args.dataset / args.labels, names)
     issues = run_checks(ds, tiny_area=args.tiny_area, iou_thr=args.iou)
     report = write_report(ds, issues, args.out, charts=not args.no_charts)
+
+    if args.draw:
+        drawn = write_review_images(ds, issues, args.out, limit=args.draw_limit)
+        print(f"{len(drawn)} review images -> {args.out / 'review'}")
 
     counts = Counter(i.severity for i in issues)
     print(f"{len(ds.samples)} samples, {ds.num_boxes} boxes | "
