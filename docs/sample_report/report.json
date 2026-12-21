@@ -1,0 +1,98 @@
+{
+  "stats": {
+    "images": 60,
+    "boxes": 229,
+    "images_without_boxes": 3,
+    "mean_boxes_per_image": 3.82,
+    "max_boxes_per_image": 8,
+    "per_class": {
+      "car": 110,
+      "pedestrian": 72,
+      "van": 18,
+      "truck": 15,
+      "bicycle": 13,
+      "unknown_7": 1
+    },
+    "classes_never_used": [],
+    "small_box_share": 0.031
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "check": "empty_label",
+      "sample": "img_007",
+      "detail": "no boxes (fine if this is a background image)",
+      "line": null
+    },
+    {
+      "severity": "error",
+      "check": "missing_label",
+      "sample": "img_008",
+      "detail": "image has no label file",
+      "line": null
+    },
+    {
+      "severity": "error",
+      "check": "orphan_label",
+      "sample": "orphan_999",
+      "detail": "label file has no matching image",
+      "line": null
+    },
+    {
+      "severity": "error",
+      "check": "malformed_line",
+      "sample": "img_006",
+      "detail": "expected 'cls x y w h', got 'car 0.5 0.5 0.1 0.1'",
+      "line": 1
+    },
+    {
+      "severity": "error",
+      "check": "unknown_class",
+      "sample": "img_001",
+      "detail": "class id 7 not in 0..4",
+      "line": 1
+    },
+    {
+      "severity": "error",
+      "check": "not_normalized",
+      "sample": "img_002",
+      "detail": "values must be in [0, 1] (pixel coordinates?)",
+      "line": 1
+    },
+    {
+      "severity": "error",
+      "check": "out_of_image",
+      "sample": "img_003",
+      "detail": "box extends outside the image (0.880,0.450,1.080,0.550)",
+      "line": 1
+    },
+    {
+      "severity": "warning",
+      "check": "tiny_box",
+      "sample": "img_005",
+      "detail": "area 2.40e-05 of image - check it is a real object",
+      "line": 1
+    },
+    {
+      "severity": "warning",
+      "check": "duplicate_box",
+      "sample": "img_004",
+      "detail": "lines 1 and 2 overlap (IoU >= 0.95)",
+      "line": 2
+    },
+    {
+      "severity": "error",
+      "check": "corrupt_image",
+      "sample": "img_011",
+      "detail": "cannot open image: UnidentifiedImageError",
+      "line": null
+    },
+    {
+      "severity": "warning",
+      "check": "duplicate_image",
+      "sample": "img_010",
+      "detail": "same file content as img_009",
+      "line": null
+    }
+  ]
+}
